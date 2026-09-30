@@ -1,32 +1,183 @@
 # The Cage of Worlds
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+## General description
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/kisaltos-projects/v0-adventure-creation-system)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/2pORFp2t5A4)
+This project is a web application designed to help groups and game masters organize roleplaying campaigns in one place. It centralizes the management of adventures, players, NPCs, regions, timeline entries, tasks, and narrative references, making it easier to run a session without losing track of important details.
 
-## Overview
+The application was built around the idea of giving RPG tables a single place to manage worldbuilding and campaign progression. Instead of splitting information across notes, spreadsheets, and chat messages, the project brings the main elements of a campaign into a cohesive system:
 
-The Cage of Worlds is a D&D campaign management system inspired by Sigil, the City of Doors at the center of the multiverse. Organize your adventures, characters, regions, and stories in one place.
+- adventures and chapter organization;
+- characters and factions;
+- regions and subregions;
+- narrative events and timeline entries;
+- pending tasks and session planning;
+- mentions and links between story elements.
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+In short, the goal is to make campaign management more practical, visual, and organized for both masters and players.
 
-## Deployment
+---
 
-Your project is live at:
+## Main features
 
-**[https://vercel.com/kisaltos-projects/v0-adventure-creation-system](https://vercel.com/kisaltos-projects/v0-adventure-creation-system)**
+- Adventure dashboard with campaign creation and life cycle management;
+- Character registry for NPCs and players, with biographies, status, and notes;
+- World-building support for regions and subregions with contextual descriptions;
+- Timeline system for story events and campaign progression;
+- Task tracking for session planning and objective management;
+- Mentions using the @ and # pattern to connect story entities in descriptions and entries;
+- Authentication and user profiles using Supabase;
+- Modern interface built with Next.js, TypeScript, Tailwind CSS, and Shadcn UI components.
 
-## Build your app
+---
 
-Continue building your app on:
+## Folder architecture
 
-**[https://v0.app/chat/projects/2pORFp2t5A4](https://v0.app/chat/projects/2pORFp2t5A4)**
+```text
+.
+├── app/
+│   ├── adventure/
+│   ├── auth/
+│   ├── dashboard/
+│   ├── profile/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── components/
+│   ├── ui/
+│   ├── adventure-grid.tsx
+│   ├── adventure-header.tsx
+│   ├── character-crud-dialog.tsx
+│   ├── regions-view.tsx
+│   ├── tasks-sidebar.tsx
+│   ├── timeline-canvas.tsx
+│   └── ...
+│
+├── lib/
+│   ├── supabase/
+│   └── tiptap-extensions/
+│
+├── public/
+├── scripts/
+│   └── *.sql
+├── styles/
+│   └── globals.css
+├── .gitignore
+├── components.json
+├── middleware.ts
+├── next.config.mjs
+├── package.json
+├── pnpm-lock.yaml
+├── postcss.config.mjs
+├── tsconfig.json
+├── README.md
+└── ...
+```
 
-## How It Works
+### Description of the main folders
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+- `app/`
+  - application pages and routes, including dashboard, authentication, and adventure screens;
+
+- `components/`
+  - reusable UI and domain-specific components for adventures, characters, regions, tasks, and timeline management;
+
+- `lib/`
+  - shared logic and Supabase integration;
+
+- `scripts/`
+  - SQL migration scripts used to initialize and evolve the database schema;
+
+- `public/`
+  - static assets used by the application;
+
+- `styles/`
+  - global styling and design system files.
+
+---
+
+## Requirements
+
+### Environment
+
+- Node.js 18 or higher;
+- PNPM, NPM, or another package manager compatible with the project;
+- A Supabase project configured for authentication and data storage;
+- A browser with internet access to use the application in local development.
+
+### Main technologies
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Shadcn UI
+- Vercel-ready deployment structure
+
+---
+
+## How to run
+
+### 1. Install dependencies
+
+```bash
+pnpm install
+```
+
+Or, if you prefer NPM:
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+Create a `.env.local` file in the project root with the Supabase variables used by the app:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL="your-supabase-url"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="your-supabase-anon-key"
+```
+
+These values are used by the clients in `lib/supabase/client.ts` and `lib/supabase/server.ts`.
+
+### 3. Start the application
+
+```bash
+pnpm dev
+```
+
+Then open:
+
+```text
+http://localhost:3000
+```
+
+### 4. Set up the database
+
+The SQL scripts inside `scripts/` are meant to be executed in the correct order to create the necessary tables, policies, and triggers for the application to work properly.
+
+---
+
+## Important notes
+
+- The project is designed around Supabase as its authentication and persistence layer.
+- The app is intended for campaign organizers, game masters, and players who want a dedicated tool for storytelling and session planning.
+- The database schema is created through the migration scripts in `scripts/`, so it is important to apply them before testing the platform end-to-end.
+- The interface uses a dark fantasy aesthetic and is optimized for RPG world management rather than generic task tracking.
+
+---
+
+## Expected outcome
+
+Once the application is running, the project should help users to:
+
+- create adventures and maintain organized campaign history;
+- manage characters and relationships in the same environment;
+- structure regions, factions, and locations in a coherent world model;
+- plan sessions with tasks and timeline events;
+- create richer narrative content with mentions between characters and places;
+- reduce the friction of running a campaign across multiple systems and notes.
+
+This repository is a complete base for an RPG management system focused on campaign organization, worldbuilding, and storytelling workflows.
