@@ -1,4 +1,7 @@
 /** @type {import('next').NextConfig} */
+const localSupabaseConnectSrc =
+  process.env.NODE_ENV === "development" ? "http://127.0.0.1:54321 ws://127.0.0.1:54321" : ""
+
 const securityHeaders = [
   {
     key: "Content-Security-Policy",
@@ -9,7 +12,7 @@ const securityHeaders = [
       style-src 'self' 'unsafe-inline';
       img-src 'self' data: blob: https://*.supabase.co https://blob.vercel-storage.com https://*.blob.vercel-storage.com https://blobs.vusercontent.net;
       font-src 'self' data:;
-      connect-src 'self' https://v0.dev https://v0.app https://v0chat.vercel.sh
+      connect-src 'self' ${localSupabaseConnectSrc} https://v0.dev https://v0.app https://v0chat.vercel.sh
         https://v0docs.vercel.sh https://v0-marketing.vercel.sh https://vercel.live
         https://vercel.com https://*.pusher.com https://blob.vercel-storage.com
         https://*.blob.vercel-storage.com https://blobs.vusercontent.net
