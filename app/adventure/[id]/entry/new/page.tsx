@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { use, useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import { ArrowLeft, Save } from "lucide-react"
@@ -9,11 +9,11 @@ import { Input } from "@/components/ui/input"
 import { WysiwygEditor } from "@/components/wysiwyg-editor"
 import { ConfirmationDialog } from "@/components/confirmation-dialog"
 
-export default function NewEntryPage({ params }: { params: { id: string } }) {
+export default function NewEntryPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const chapterId = searchParams.get("chapter")
-  const adventureId = params.id
+  const { id: adventureId } = use(params)
 
   const [title, setTitle] = useState("")
   const [content, setContent] = useState("")

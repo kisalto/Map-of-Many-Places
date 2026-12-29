@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { use, useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import { ArrowLeft, Save, Trash2 } from "lucide-react"
@@ -9,9 +9,9 @@ import { Input } from "@/components/ui/input"
 import { WysiwygEditor } from "@/components/wysiwyg-editor"
 import { ConfirmationDialog } from "@/components/confirmation-dialog"
 
-export default function EditEntryPage({ params }: { params: { id: string; entryId: string } }) {
+export default function EditEntryPage({ params }: { params: Promise<{ id: string; entryId: string }> }) {
   const router = useRouter()
-  const { id: adventureId, entryId } = params
+  const { id: adventureId, entryId } = use(params)
 
   const [title, setTitle] = useState("")
   const [content, setContent] = useState("")
