@@ -5,8 +5,8 @@ ALTER TABLE public.characters ADD COLUMN IF NOT EXISTS tag_label TEXT;
 ALTER TABLE public.regions ADD COLUMN IF NOT EXISTS tag_color VARCHAR(7) DEFAULT '#a855f7';
 ALTER TABLE public.regions ADD COLUMN IF NOT EXISTS tag_label TEXT;
 
-ALTER TABLE public.subregions ADD COLUMN IF NOT EXISTS tag_color VARCHAR(7) DEFAULT '#ec4899';
-ALTER TABLE public.subregions ADD COLUMN IF NOT EXISTS tag_label TEXT;
+ALTER TABLE public.sub_regions ADD COLUMN IF NOT EXISTS tag_color VARCHAR(7) DEFAULT '#ec4899';
+ALTER TABLE public.sub_regions ADD COLUMN IF NOT EXISTS tag_label TEXT;
 
 -- Update existing characters to have default tag colors based on character_type
 UPDATE public.characters 
@@ -43,8 +43,8 @@ BEFORE INSERT OR UPDATE ON public.regions
 FOR EACH ROW
 EXECUTE FUNCTION generate_tag_label();
 
-DROP TRIGGER IF EXISTS subregions_tag_label_trigger ON public.subregions;
-CREATE TRIGGER subregions_tag_label_trigger
-BEFORE INSERT OR UPDATE ON public.subregions
+DROP TRIGGER IF EXISTS sub_regions_tag_label_trigger ON public.sub_regions;
+CREATE TRIGGER sub_regions_tag_label_trigger
+BEFORE INSERT OR UPDATE ON public.sub_regions
 FOR EACH ROW
 EXECUTE FUNCTION generate_tag_label();

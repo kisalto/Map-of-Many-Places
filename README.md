@@ -156,7 +156,9 @@ http://localhost:3000
 
 ### 4. Set up the database
 
-The SQL scripts inside `scripts/` are meant to be executed in the correct order to create the necessary tables, policies, and triggers for the application to work properly.
+Run the numbered SQL scripts inside `scripts/` in ascending order (`001` through `014`) to create the necessary tables, policies, and triggers. These scripts are not in `supabase/migrations/`, so the Supabase CLI will not apply them automatically; apply them manually using the Supabase SQL Editor or a PostgreSQL client.
+
+The scripts in `scripts/manual/` are standalone utilities, not part of the setup sequence. In particular, `reset_database.sql` is destructive and `disable_all_rls.sql` turns off row-level security; do not run either as part of normal setup.
 
 ---
 

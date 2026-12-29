@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS public.adventure_players (
   character_name TEXT NOT NULL,
   description TEXT,
   image_url TEXT,
+  character_type TEXT NOT NULL,
   status TEXT DEFAULT 'active' CHECK (status IN ('active', 'inactive', 'dead')),
   notes TEXT,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
@@ -73,8 +74,8 @@ CREATE TABLE IF NOT EXISTS public.npc_appearances (
 CREATE TABLE IF NOT EXISTS public.character_mentions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   timeline_entry_id UUID NOT NULL REFERENCES public.timeline_entries(id) ON DELETE CASCADE,
-  character_type TEXT NOT NULL CHECK (character_type IN ('npc', 'player')),
-  character_id UUID NOT NULL, -- References either npcs.id or adventure_players.id
+  character_type TEXT CHECK (character_type IN ('npc', 'player', 'ally', 'enemy', 'neutral')),
+  character_id UUID NOT NULL, -- References a character row in the adventure
   mention_text TEXT NOT NULL,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
