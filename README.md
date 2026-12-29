@@ -1,4 +1,4 @@
-# The Cage of Worlds
+# Map of Many Places
 
 ## General description
 

@@ -29,7 +29,7 @@ export default async function DashboardPage() {
       <header className="border-b border-primary/30 bg-background">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-serif font-bold text-foreground">The Cage of Worlds</h1>
+            <h1 className="text-2xl font-serif font-bold text-foreground">Map of Many Places</h1>
             <UserProfile profile={profile} />
           </div>
         </div>
