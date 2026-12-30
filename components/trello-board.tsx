@@ -220,6 +220,7 @@ export function TrelloBoard({ adventure: adventure, chapters: initialChapters, e
                             setEditingChapterId(chapter.id)
                             setEditingChapterTitle(chapter.title)
                           }}
+                          disabled={!adventure.is_active}
                           className="text-foreground hover:bg-muted cursor-pointer focus:bg-muted focus:text-primary"
                         >
                           <Pencil className="h-4 w-4 mr-2" />
@@ -230,6 +231,7 @@ export function TrelloBoard({ adventure: adventure, chapters: initialChapters, e
                             console.log("[v0] Delete chapter clicked:", chapter.id)
                             setConfirmDeleteChapterId(chapter.id)
                           }}
+                          disabled={!adventure.is_active}
                           className="text-destructive hover:bg-muted cursor-pointer focus:bg-muted focus:text-destructive"
                         >
                           <Trash2 className="h-4 w-4 mr-2" />

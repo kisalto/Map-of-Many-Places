@@ -236,6 +236,7 @@ export function AdventureHeader({ adventure, profile }: AdventureHeaderProps) {
                 <Input
                   id="invite-email"
                   type="email"
+                  disabled={!isActive}
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="email@exemplo.com"
@@ -243,7 +244,7 @@ export function AdventureHeader({ adventure, profile }: AdventureHeaderProps) {
                 />
                 <Button
                   onClick={handleInvite}
-                  disabled={isInviting || !inviteEmail.trim()}
+                  disabled={isInviting || !inviteEmail.trim() || !isActive}
                   className="bg-primary hover:bg-primary/90 text-primary-foreground"
                 >
                   <UserPlus className="h-4 w-4 mr-2" />
