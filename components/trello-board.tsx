@@ -36,12 +36,15 @@ interface Entry {
 }
 
 interface TrelloBoardProps {
-  adventureId: string
+  adventure: {
+    id: string
+    is_active?: boolean
+  }
   chapters: Chapter[]
   entries: Entry[]
 }
 
-export function TrelloBoard({ adventureId, chapters: initialChapters, entries: initialEntries }: TrelloBoardProps) {
+export function TrelloBoard({ adventure: adventure, chapters: initialChapters, entries: initialEntries }: TrelloBoardProps) {
   const [chapters, setChapters] = useState(initialChapters)
   const [entries, setEntries] = useState(initialEntries)
   const [newChapterTitle, setNewChapterTitle] = useState("")
@@ -66,7 +69,7 @@ export function TrelloBoard({ adventureId, chapters: initialChapters, entries: i
     const supabase = createClient()
 
     console.log("[v0] Preparing chapter data:", {
-      adventure_id: adventureId,
+      adventure_id: adventure.id,
       title: newChapterTitle,
       order_index: chapters.length,
       is_completed: false,
@@ -76,7 +79,7 @@ export function TrelloBoard({ adventureId, chapters: initialChapters, entries: i
     const { data, error } = await supabase
       .from("chapters")
       .insert({
-        adventure_id: adventureId,
+        adventure_id: adventure.id,
         title: newChapterTitle,
         order_index: chapters.length,
         is_completed: false,
@@ -240,7 +243,7 @@ export function TrelloBoard({ adventureId, chapters: initialChapters, entries: i
                     {entries
                       .filter((entry) => entry.chapter_id === chapter.id)
                       .map((entry) => (
-                        <Link key={entry.id} href={`/adventure/${adventureId}/entry/${entry.id}`}>
+                        <Link key={entry.id} href={`/adventure/${adventure.id}/entry/${entry.id}`}>
                           <Card className="bg-[var(--color-entry-card)] border-border hover:border-primary/50 cursor-pointer transition-colors">
                             <CardContent className="p-3 text-center">
                               <p className="text-sm text-foreground font-medium">{entry.title}</p>
@@ -259,14 +262,26 @@ export function TrelloBoard({ adventureId, chapters: initialChapters, entries: i
                         <Button
                           onClick={() => {
                             console.log("[v0] Navigating to create task for chapter:", chapter.id)
-                            console.log("[v0] URL:", `/adventure/${adventureId}/entry/new?chapter=${chapter.id}`)
+                            console.log("[v0] URL:", `/adventure/${adventure.id}/entry/new?chapter=${chapter.id}`)
                           }}
                           asChild
                           variant="outline"
                           size="sm"
                           className="w-full border-primary/30 text-primary hover:bg-primary/10 bg-transparent"
                         >
-                          <Link href={`/adventure/${adventureId}/entry/new?chapter=${chapter.id}`}>
+                          <Link href={
+                            adventure.is_active
+                            ? `/adventure/${adventure.id}/entry/new?chapter=${chapter.id}`
+                            : "#"
+                          }
+                          onClick={(event) => {
+                            if (!adventure.is_active) {
+                              event.preventDefault()
+                            }
+                          }}
+                          aria-disabled={!adventure.is_active}
+                          className={!adventure.is_active ? "pointer-events-none opacity-50" : ""}
+                          >
                             <Plus className="h-4 w-4 mr-2" />
                             Nova anotação
                           </Link>
@@ -274,6 +289,7 @@ export function TrelloBoard({ adventureId, chapters: initialChapters, entries: i
 
                         <Button
                           onClick={() => setConfirmCompleteChapterId(chapter.id)}
+                          disabled={!adventure.is_active}
                           variant="outline"
                           size="sm"
                           className="w-full border-border text-muted-foreground hover:bg-muted"
@@ -304,13 +320,14 @@ export function TrelloBoard({ adventureId, chapters: initialChapters, entries: i
                 <Input
                   value={newChapterTitle}
                   onChange={(e) => setNewChapterTitle(e.target.value)}
+                  disabled={!adventure.is_active}
                   onKeyDown={(e) => e.key === "Enter" && handleAddChapter()}
                   placeholder="Novo capítulo..."
                   className="bg-background border-border text-foreground placeholder:text-muted-foreground mb-2"
                 />
                 <Button
                   onClick={handleAddChapter}
-                  disabled={!newChapterTitle.trim()}
+                  disabled={!newChapterTitle.trim() || !adventure.is_active}
                   size="sm"
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                 >

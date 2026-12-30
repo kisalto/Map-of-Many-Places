@@ -17,11 +17,14 @@ interface Task {
 }
 
 interface TasksSidebarProps {
-  adventureId: string
+  adventure: {
+    id: string
+    is_active?: boolean
+  }
   tasks: Task[]
 }
 
-export function TasksSidebar({ adventureId, tasks: initialTasks }: TasksSidebarProps) {
+export function TasksSidebar({ adventure: adventure, tasks: initialTasks }: TasksSidebarProps) {
   const [tasks, setTasks] = useState(initialTasks)
   const [newTaskTitle, setNewTaskTitle] = useState("")
   const [isAdding, setIsAdding] = useState(false)
@@ -32,13 +35,13 @@ export function TasksSidebar({ adventureId, tasks: initialTasks }: TasksSidebarP
 
     console.log("[v0] ========== ADD TASK START ==========")
     console.log("[v0] New task title:", newTaskTitle)
-    console.log("[v0] Adventure ID:", adventureId)
+    console.log("[v0] Adventure ID:", adventure.id)
 
     setIsAdding(true)
     const supabase = createClient()
 
     const taskData = {
-      adventure_id: adventureId,
+      adventure_id: adventure.id,
       title: newTaskTitle,
       completed: false,
       order_index: tasks.length,
@@ -136,6 +139,7 @@ export function TasksSidebar({ adventureId, tasks: initialTasks }: TasksSidebarP
         <div className="flex gap-2">
           <Input
             value={newTaskTitle}
+            disabled={!adventure.is_active}
             onChange={(e) => setNewTaskTitle(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAddTask()}
             placeholder="Nova tarefa..."
@@ -143,7 +147,7 @@ export function TasksSidebar({ adventureId, tasks: initialTasks }: TasksSidebarP
           />
           <Button
             onClick={handleAddTask}
-            disabled={isAdding || !newTaskTitle.trim()}
+            disabled={isAdding || !newTaskTitle.trim() || !adventure.is_active}
             size="sm"
             className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >

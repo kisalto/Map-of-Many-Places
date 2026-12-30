@@ -9,11 +9,22 @@ interface AdventurePageProps {
 }
 
 export default async function AdventurePage({ params }: AdventurePageProps) {
-  const { id } = await params
-  const supabase = await createClient()
+  // export: torna disponivel para outros arquivos
+  // default: define o export como padrao da pagina
+  // async permite usar await dentro da função (async-await)
+  // function adventurePage: declara o componente
+  // {{params}}: desestrutura a propriedade params recebida pelo componente
+  // AdventurePageProps: informa qual estrutura o params tem que seguir
+  const { id } = await params // Aqui eu tiro exatamente o Id de dentro de params
+  const supabase = await createClient() // simples await-async
 
-  const { data, error } = await supabase.auth.getUser()
-  if (error || !data?.user) {
+  const { data, error } = await supabase.auth.getUser() // basicamente puxando o retorno de getUser (como uma tuple em python)
+  // equivalente:
+  // const result = await supabase.auth.getUser()
+  // const data = result.data
+  // const error = result.error
+
+  if (error || !data?.user) { // ta auto explicativo isso aqui
     redirect("/auth/login")
   }
 
@@ -29,12 +40,12 @@ export default async function AdventurePage({ params }: AdventurePageProps) {
     redirect("/dashboard")
   }
 
-  const { data: membership } = await supabase
-    .from("adventure_members")
-    .select("role")
-    .eq("adventure_id", id)
-    .eq("profile_id", data.user.id)
-    .single()
+  const { data: membership } = await supabase // data é o que o supabase retorna, membership é o nome transformado
+    .from("adventure_members") // table name
+    .select("role") // o que ele vai retornar
+    .eq("adventure_id", id) // da match no id de adventure
+    .eq("profile_id", data.user.id) // da match no id de profile
+    .single() // espera somente uma linha
 
   if (!membership && adventure.creator_id !== data.user.id) {
     redirect("/dashboard")
@@ -64,9 +75,9 @@ export default async function AdventurePage({ params }: AdventurePageProps) {
     <div className="h-screen bg-background flex flex-col">
       <AdventureHeader adventure={adventure} profile={profile} />
       <div className="flex-1 flex overflow-hidden">
-        <TasksSidebar adventureId={id} tasks={sidebarTasks || []} />
+        <TasksSidebar adventure={adventure} tasks={sidebarTasks || []} />
         <main className="flex-1 overflow-auto">
-          <TrelloBoard adventureId={id} chapters={chapters || []} entries={chapterTasks || []} />
+          <TrelloBoard adventure={adventure} chapters={chapters || []} entries={chapterTasks || []} />
         </main>
       </div>
     </div>

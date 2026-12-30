@@ -122,6 +122,8 @@
 
 @theme inline {
   /* Atualizando as variáveis de fonte para usar Inter e JetBrains Mono */
+  --color-player: var(--player-color);
+  --color-enemy: var(--enemy-color);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
   --color-background: var(--background);

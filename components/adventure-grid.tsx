@@ -37,6 +37,15 @@ export function AdventureGrid({ adventures }: AdventureGridProps) {
       {adventures.map((adventure) => {
         const isActive = adventure.is_active !== false
 
+        // Se for debbugar algo entao eu tenho que colocar antes do return
+        // Faz sentido ne ja q antes do return q vem os scripts
+        console.log({
+          id: adventure.id,
+          is_active: adventure.is_active,
+          type: typeof adventure.is_active,
+          isActive,
+        })
+
         return (
           <Card key={adventure.id} className="bg-card border-primary/30 hover:bg-card/80 transition-all duration-300">
             <CardHeader>
@@ -48,9 +57,19 @@ export function AdventureGrid({ adventures }: AdventureGridProps) {
                   </CardDescription>
                 </div>
                 {isActive ? (
-                  <Badge className="bg-player/20 text-player border-player/30 font-serif">Ativo</Badge>
+                  <Badge
+                    variant="outline"
+                    className="bg-[var(--player-color)]/20 text-[var(--player-color)] border-[var(--player-color)]/30"
+                  >
+                    Ativo
+                  </Badge>
                 ) : (
-                  <Badge className="bg-enemy/20 text-enemy border-enemy/30 font-serif">Desativado</Badge>
+                  <Badge
+                    variant="outline"
+                    className="bg-[var(--enemy-color)]/20 text-[var(--enemy-color)] border-[var(--enemy-color)]/30"
+                  >
+                    Desativado
+                  </Badge>
                 )}
               </div>
             </CardHeader>
