@@ -1,0 +1,77 @@
+The request is reaching the app, so I’m narrowing it to upload parsing and environment configuration. The key clue is whether the API route receives a real `File` or an empty multipart field.
+
+Searched for regex `api/upload|FormData|input.*file|type="file"` (`**/{app,components}/**/*.{ts,tsx}`), 8 results
+
+Read 
+
+Read 
+
+Esse `curl` mostra o problema: o multipart form contém o campo `file`, mas **não contém nenhum conteúdo do PNG**.
+
+Observe:
+
+```text
+filename="perfei\xe7\xe3o.png"
+Content-Type: image/png
+
+------geckoformboundary...--
+```
+
+Entre os dois cabeçalhos e o boundary final, não existem bytes do arquivo. O endpoint provavelmente está chegando em:
+
+```tsx
+const file = formData.get("file") as File
+
+if (!file) {
+  return NextResponse.json({ error: "No file provided" }, { status: 400 })
+}
+```
+
+Mas mesmo um `File` vazio pode passar essa verificação e chegar ao Vercel Blob.
+
+No DevTools, “Copy as cURL” às vezes não inclui o corpo binário. Teste diretamente no navegador; o componente já monta corretamente:
+
+```tsx
+const formData = new FormData()
+formData.append("file", file)
+```
+
+Teste o endpoint manualmente com um arquivo real:
+
+```bash
+curl -X POST \
+  -F "file=@perfeição.png" \
+  http://localhost:3000/api/upload
+```
+
+Se receber `Upload failed`, confira o Vercel Blob. A rota usa `@vercel/blob`, normalmente exigindo:
+
+```env
+BLOB_READ_WRITE_TOKEN=...
+```
+
+No terminal Next.js procure especificamente:
+
+```text
+Upload error:
+No file provided
+Upload failed
+```
+
+Mude temporariamente o endpoint para diagnosticar:
+
+```tsx
+const file = formData.get("file")
+
+console.log({
+  value: file,
+  isFile: file instanceof File,
+  name: file instanceof File ? file.name : null,
+  size: file instanceof File ? file.size : null,
+  type: file instanceof File ? file.type : null,
+})
+```
+
+No seu caso atual, o `curl` não prova que o upload real falhou: ele prova que o conteúdo binário foi perdido na cópia desse `curl`.
+
+Também invalide/rote essa sessão: o texto contém o cookie `sb-127-auth-token` completo. Não reutilize nem publique esse cookie novamente.

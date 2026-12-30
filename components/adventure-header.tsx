@@ -187,19 +187,19 @@ export function AdventureHeader({ adventure, profile }: AdventureHeaderProps) {
 
             <div className="flex items-center gap-3">
               {isActive ? (
-                <Badge
-                  variant="secondary"
-                  className="bg-[var(--color-success)]/20 text-[var(--color-success)] border-[var(--color-success)]/30 font-serif"
-                >
-                  Ativo
-                </Badge>
-              ) : (
-                <Badge
-                  variant="secondary"
-                  className="bg-destructive/20 text-destructive border-destructive/30 font-serif"
-                >
-                  Desativado
-                </Badge>
+                  <Badge
+                    variant="outline"
+                    className="bg-[var(--player-color)]/20 text-[var(--player-color)] border-[var(--player-color)]/30"
+                  >
+                    Ativo
+                  </Badge>
+                ) : (
+                  <Badge
+                    variant="outline"
+                    className="bg-[var(--enemy-color)]/20 text-[var(--enemy-color)] border-[var(--enemy-color)]/30"
+                  >
+                    Desativado
+                  </Badge>
               )}
 
               <Button
